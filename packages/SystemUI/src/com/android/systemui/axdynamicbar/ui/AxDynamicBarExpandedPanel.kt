@@ -64,6 +64,7 @@ import com.android.systemui.axdynamicbar.shared.ChipMorphContainer
 import com.android.systemui.axdynamicbar.shared.LocalBlurAlpha
 import com.android.systemui.axdynamicbar.shared.ProvideIslandHaptics
 import com.android.systemui.axdynamicbar.shared.SpaceLg
+import com.android.systemui.axdynamicbar.shared.SpaceXxs
 import com.android.systemui.axdynamicbar.ui.compose.ExpandedIslandContent
 import com.android.systemui.axdynamicbar.ui.compose.NotificationAlertCard
 import com.android.systemui.axdynamicbar.ui.compose.ProvideLyricsKeepScreenOn
@@ -365,7 +366,7 @@ private fun OverlayContent(viewModel: AxDynamicBarChipViewModel, statusBarHeight
 
     val largeScreenExtra = if (isLargeScreen) 4.dp else 0.dp
     val topPad = if (hasCutout) largeScreenExtra
-        else with(density) { statusBarHeightPx.toDp() } + largeScreenExtra
+        else with(density) { statusBarHeightPx.toDp() } + largeScreenExtra - SpaceXxs
     val chipState by viewModel.chipState.collectAsStateWithLifecycle()
     val isExpanded by viewModel.isExpanded.collectAsStateWithLifecycle()
     val alertFlow = remember(viewModel) {
